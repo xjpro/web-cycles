@@ -224,7 +224,11 @@ button {
   color: var(--lcd-ink);
   font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
   padding: 8px 10px;
-  min-height: 150px;
+  /* Fixed height so the LCD never resizes between views. Sized to fit the
+     tallest view (home overview: header + 6 param rows + meter bars). Content
+     is top-aligned; shorter menus leave green space below, like real hardware.
+     If a view ever needs more room, raise this — overflow is clipped. */
+  height: 240px;
   position: relative;
   overflow: hidden;
 }
